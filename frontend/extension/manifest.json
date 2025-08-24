@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "NoteQ - YouTube AI Assistant",
+  "version": "1.0",
+  "description": "Enhances YouTube videos with AI translation, summarization, and Q&A features.",
+  "permissions": ["activeTab", "tabs","scripting", "storage","webRequest"],
+  "host_permissions": ["http://127.0.0.1:5000/*", "https://*.youtube.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["sidebar.html", "popup.js", "styles.css","image.png","icon.png","navigation.js"],
+      "matches": ["*://www.youtube.com/*"]
+    }
+  ],
+  "icons": {
+      "16": "image.png",
+      "48": "image.png",
+      "128": "image.png"
+    },
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+A",
+        "mac": "Command+Shift+A"
+      },
+      "description": "Toggle NoteQ Panel"
+    }
+  }
+}
+
